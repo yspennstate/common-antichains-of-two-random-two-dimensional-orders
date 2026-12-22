@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Common antichains of two random two-dimensional orders},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{section}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cgr}{c_{\mathrm{gr}}}
+
+\title{Common antichains of two random two-dimensional orders}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take two independent random two-dimensional partial orders on $n$ elements, and let $Z_n$ be the largest size of a set that is an antichain in both.
+Aldous and Brightwell asked for the size of $Z_n$. We prove that $1.66\,n^{1/3}\le Z_n\le 2.59\,n^{1/3}$ with probability tending to one. The upper bound counts
+only those common antichains that cannot be enlarged and cannot be improved by exchanging one point. For the lower bound we keep only the elements close to a diagonal, choose among them by looking at one order, and then choose again by looking at the other; the last choice is analysed by a finite Markov chain. We also prove that the greedy rule proposed by Aldous and Brightwell finds a common antichain of size $(\cgr+o(1))\,n^{1/3}$ as $n\to\infty$, where $\cgr$ is given by an integral equation; numerically it is about $1.56$.
+For the largest set on which the two orders coincide we obtain the constants $1.66$ and $2.669$.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60C05, 06A07, 05A05, 60G55.
+
+\noindent\emph{Keywords.} Random partial order, antichain, increasing subsequence, first moment method, greedy algorithm.
+
+\section{Introduction}\label{sec:intro}
+Two random orders on the same set usually share only small structures. We prove upper and lower bounds for the largest set of elements that are pairwise incomparable in both, and for the largest set on which the two orders coincide.
+
+\subsection{The question}
+Let $(U_i,V_i)$, $1\le i\le n$, be independent uniform points of the unit square. They define a partial order on $[n]=\{1,\dots,n\}$ by
+\begin{equation}\label{eq:order}
+ i\preceq j\quad\text{if and only if}\quad U_i\le U_j\ \text{and}\ V_i\le V_j .
+\end{equation}
+This is the random two-dimensional order of Winkler~\cite{Winkler}. Take two independent copies $\preceq_1$ and $\preceq_2$, given by points $(U^1_i,V^1_i)$ and $(U^2_i,V^2_i)$, and put
+\begin{align*}
+ X_n&=\max\{|A|:\ \text{$\preceq_1$ and $\preceq_2$ coincide on $A$}\},\\
+ Z_n&=\max\{|A|:\ \text{$A$ is an antichain in $\preceq_1$ and in $\preceq_2$}\}.
+\end{align*}
+On a common antichain both orders are empty, so $Z_n\le X_n$. For two random total orders the variable that corresponds to $X_n$ is the length of the longest increasing subsequence of a random permutation; see Hammersley~\cite{Hammersley}. For partial orders the
+question was raised by Aldous and Brightwell in unpublished notes~\cite{AB}; see also \cite{Aldous}. They conjecture that $n^{-1/3}X_n$ converges in probability to a constant and sketch proofs of
+\[
+ 0.728\le\liminf_{n\to\infty} n^{-1/3}\,\EE X_n,\qquad \limsup_{n\to\infty} n^{-1/3}\,\EE X_n\le3.85 .
+\]
+Their Subproblem~3 asks for the size of $Z_n$. They propose a greedy rule for a lower bound and leave its value open. Their proof of the upper bound for $X_n$ rests on counting. We first describe it for $Z_n$. If $Z_n=x$, then a set of size $x$ contains $\binom xm$ common antichains of size $m$. A given set of size $m$ is a common antichain
+with probability $(m!)^{-2}$, so
+\begin{equation}\label{eq:count}
+ \EE\binom{Z_n}{m}\le\binom nm\frac1{(m!)^2}\qquad(m\ge1).
+\end{equation}
+If $m$ is the bound itself, this is the usual first moment argument and gives $e\,n^{1/3}$. A smaller $m$ is better, and the best choice gives
+\begin{equation}\label{eq:267}
+ \limsup_{n\to\infty}n^{-1/3}\,\EE Z_n\le 2.669 .
+\end{equation}
+For $X_n$ the factor $(m!)^{-2}$ in \eqref{eq:count} is replaced by the probability $p(m)$ that two independent random two-dimensional orders on $[m]$ are equal. Aldous and Brightwell prove $p(m)\le(m+1)3^m(m!)^{-2}$, and the factor $3^m$ is the reason for the larger constant $3.85$. In \cite[Theorem 1.1]{Coin} it is proved that this factor can be replaced by a subexponential one:
+\begin{equation}\label{eq:pm}
+ \frac1{(m!)^2}\le p(m)\le\frac{6\,e^{4\sqrt{3m}}}{(m!)^2}\qquad(m\ge1).
+\end{equation}
+
+\Cref{fig:ex} shows an example. In each of the two pictures an antichain is a set of points on a decreasing curve. The same elements have to lie on a decreasing curve in both pictures, although the two pictures are independent.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\input{src/figure.tex}
+\end{tikzpicture}
+\caption{Two independent orders on $n=1000$ elements, given by the points $(U^1_i,V^1_i)$ and $(U^2_i,V^2_i)$, and a common antichain with 20 elements (black) that a local search found. The greedy rule described below finds 14 elements. Here $n^{1/3}=10$. The line joins the black points in the order of $U^1$ on the left and of $U^2$ on the right.}\label{fig:ex}
+\end{figure}
+
+\subsection{Results}
+The first theorem improves the constant in \eqref{eq:267}.
+\begin{theorem}\label{thm:upper}
+There is $d>0$ such that $\PP(Z_n\ge2.59\,n^{1/3})\le e^{-dn^{1/3}}$ for all large $n$. In particular
+$\limsup n^{-1/3}\,\EE Z_n\le2.59$.
+\end{theorem}
+
+\begin{proposition}\label{prop:X}
+$\PP(X_n\ge2.669\,n^{1/3})\to0$ and $\limsup n^{-1/3}\,\EE X_n\le2.669$.
+\end{proposition}
+
+Aldous and Brightwell~\cite{AB} note that their counting argument gives the constant $2.67$ if $p(m)(m!)^2$ grows more slowly than every exponential, and \eqref{eq:pm} says that it does. We include the calculation in \cref{sec:count}.
+
+\begin{theorem}\label{thm:lower}
+$\PP(Z_n\ge1.66\,n^{1/3})\to1$, and $\liminf n^{-1/3}\,\EE Z_n\ge1.66$. Both statements also hold for $X_n$.
+\end{theorem}
+
+The constants in \cref{thm:upper,thm:lower} rest on finite computations with controlled rounding, which are described in \cref{sec:upcomp,sec:lower}. The programs are at \url{https://github.com/yspennstate/common-antichains-of-two-random-two-dimensional-orders}.
+
+The greedy rule of Aldous and Brightwell goes through the elements in increasing order of
+\begin{equation}\label{eq:key}
+ |U^1_i+V^1_i-1|+|U^2_i+V^2_i-1|
+\end{equation}
+and keeps an element whenever the set stays an antichain in both orders. Let $G_n$ be the size of the set that it finds.
+
+\begin{theorem}\label{thm:greedy}
+$n^{-1/3}G_n\to\cgr$ in probability, where $0<\cgr\le2.59$ is determined by the equations \eqref{eq:Q} and \eqref{eq:cgr} below.
+\end{theorem}
+
+Numerically $\cgr$ is about $1.56$; see \cref{sec:num}. This value is not certified. If it is correct, then by \cref{thm:lower} the greedy rule does not find the largest common antichain, even to first order.
+
+It is not known whether $n^{-1/3}\,\EE Z_n$ converges. The variable $Z_n$ is concentrated, so this is a question about its mean only.
+
+\begin{proposition}\label{prop:conc}
+Let $m$ be a median of $Z_n$. Then $\PP(|Z_n-m|\ge t)\le4\exp\bigl(-t^2/(4(m+t))\bigr)$ for $t\ge0$.
+\end{proposition}
+
+By \cref{thm:upper} the median is of order $n^{1/3}$, so $Z_n=\EE Z_n+O(n^{1/6})$ in probability.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Statement & Bound & Where\\
+\midrule
+upper bound for $X_n$ & $3.85$ & \cite{AB}\\
+upper bound for $X_n$ & $2.669$ & \cref{prop:X}, \cref{sec:count}\\
+upper bound for $Z_n$ & $2.59$ & \cref{thm:upper}, \cref{sec:upper}\\
+lower bound for $X_n$ & $0.728$ & \cite{AB}\\
+lower bound for $Z_n$ and $X_n$ & $1.66$ & \cref{thm:lower}, \cref{sec:lower}\\
+greedy rule & $\cgr$ (about $1.56$, numerical) & \cref{thm:greedy}, \cref{sec:greedy}\\
+\bottomrule
+\end{tabular}
+\caption{Constants in front of $n^{1/3}$.}\label{tab:known}
+\end{table}
+
+\Cref{tab:known} lists the constants. In \cref{sec:four} we pass to four independent coordinates and to Poisson points. \Cref{sec:upper} contains the upper bound. \Cref{sec:lower} contains the lower bound. \Cref{sec:rules} shows that for rules that accept points one after another the two orders are nearly independent. This is used for the greedy rule in \cref{sec:greedy}.
+
+\subsection{Ideas and related work}
+The variable $Z_n$ is a variant of the longest increasing subsequence with four coordinates in two pairs; see Bollob\'as and Winkler~\cite{BW} for increasing chains in $\mathbb R^d$ and Brightwell~\cite{Brightwell} for antichains of one random order of dimension $k$.
+The usual proof that a limit exists uses superadditivity over boxes along the diagonal. Here this fails: $k$ diagonal boxes contain only $k^{-3}n$ of the points, and the bound loses a factor $k^{-1/3}$.
+
+For \cref{thm:upper} we count common antichains that are maximal and locally optimal. In random satisfiability this way to sharpen a first moment is due to Kirousis, Kranakis, Krizanc and Stamatiou~\cite{KKKS}. The condition has to be integrated over the gaps between the points, and the two orders are coupled by a permutation. A Cauchy--Schwarz step removes the permutation.
+
+\Cref{thm:lower} reduces the question to the longest increasing subsequence twice: once in the square, where the constant is known, and once in a narrow strip along the diagonal, where we bound the constant by a computation. The notes~\cite{AB} have the constant $0.728$ for $X_n$.
+
+For \cref{thm:greedy} the main point is that the events that a point is blocked in the first order and that it is blocked in the second are independent up to an error $O(n^{-1/3})$, although the points that block it are the same (\cref{lem:compare,lem:chains}). The proof compares two
+clusters of points that can influence a decision; similar clusters occur in random sequential packing, see Penrose and Yukich~\cite{PY}. The notes~\cite{AB} write down an equation for the greedy rule in which the probability of being blocked is replaced by the expected number of blocking points. Its solution gives
+about $0.91$, which is smaller than $\cgr$, because a point can be blocked by several accepted points.
+
+Dudek, Grytczuk, Przyby{\l}o and Ruci\'nski~\cite{DGPR} find the order of magnitude of the largest clique for a pair of patterns in a random ordered uniform matching; for matchings with edges of size four and two harmonious patterns it is also $n^{1/3}$. Decompositions of two random permutations into few order-isomorphic pieces are studied by Groenland et al.~\cite{Groenland}.
+
+\section{Four independent coordinates}\label{sec:four}
+
+\subsection{Chains}
+Put $x=U^1$, $x'=1-V^1$, $y=U^2$, $y'=1-V^2$. The points $(x_i,x'_i,y_i,y'_i)$ are independent and uniform on $[0,1]^4$. The elements $i$ and $j$ are incomparable in $\preceq_1$ if and only if $(x_i-x_j)(x'_i-x'_j)>0$, and in $\preceq_2$ if and only if $(y_i-y_j)(y'_i-y'_j)>0$. (Ties have probability zero.)
+
+\phantomsection\label{def:chain}For $z_1,z_2\in\mathbb R^2$ write $z_1\ll z_2$ if both coordinates of $z_1$ are smaller. For $w=(x,x',y,y')$ let $w^x=(x,x')$ and $w^y=(y,y')$. Two points $w,\tilde w$ \emph{conflict in $x$} if neither $w^x\ll\tilde w^x$ nor $\tilde w^x\ll w^x$. A conflict in $y$ is defined in the same way. They \emph{conflict} if they
+conflict in $x$ or in $y$. A \emph{chain} is a set without conflicts. So $Z_n$ is the largest size of a chain among $n$ independent uniform points of $[0,1]^4$. The key \eqref{eq:key} is $|x'-x|+|y'-y|$.
+
+\phantomsection\label{def:off}We call $a=x'-x$ and $b=y'-y$ the \emph{offsets} and $x,y$ the \emph{places} of a point. If $w,\tilde w$ conflict in $x$ and $|a|,|\tilde a|\le R$, then
+\begin{equation}\label{eq:near}
+ |x-\tilde x|\le2R .
+\end{equation}
+Indeed, if $\tilde x>x$ then $\tilde x'\le x'$, so $\tilde x\le\tilde x'+R\le x'+R\le x+2R$. The other case is symmetric.
+
+\subsection{Poisson points}\label{sec:poisson}
+\phantomsection\label{def:L}Let $L=n^{1/3}$. Let $\nu$ be a Poisson variable with mean $n$ that is independent of the points. Take the first $\nu$ points and multiply all coordinates by $L$. The result is a Poisson process $\Pi$ on $[0,L]^4$ with intensity $n/L^4=1/L$. Let $Z^L$ be the size of its largest chain.
+
+Since $\PP(\nu=n)\ge cn^{-1/2}$, we have
+\begin{equation}\label{eq:dep}
+ \PP(Z_n\ge s)\le Cn^{1/2}\,\PP(Z^L\ge s) .
+\end{equation}
+For lower bounds note that $\EE Z_k$ is nondecreasing in $k$ and $Z_k\le k$. For $\delta>0$ it follows that $\EE Z^L\le\EE Z_{\lceil(1+\delta)n\rceil}+\EE[\nu;\nu>(1+\delta)n]$, and the last term tends to $0$. So
+\begin{equation}\label{eq:dep2}
+ \liminf_{L\to\infty}L^{-1}\,\EE Z^L\ge c\quad\text{implies}\quad\liminf_{n\to\infty}n^{-1/3}\,\EE Z_n\ge c .
+\end{equation}
+
+\begin{proof}[Proof of \cref{prop:conc}]
+Changing one point changes $Z_n$ by at most $1$, and if $Z_n\ge s$ then there are $s$ points that certify it. Talagrand's inequality~\cite{Talagrand} in the form of \cite[Theorem 2.29]{JLR} gives
+\[
+ \PP(Z_n\le r-t)\,\PP(Z_n\ge r)\le e^{-t^2/(4r)}\qquad(r>0,\ t\ge0).
+\]
+The cited form is for integers $r$. For other $r$ and $t\le r$ use it for the integer $r+\delta$ above $r$ and for $t+\delta$, since $(t+\delta)^2/(r+\delta)\ge t^2/r$. For $t>r$ the first probability is $0$. Take $r=m$ and $r=m+t$.
+\end{proof}
+
+By \cref{prop:conc} a lower bound $\liminf n^{-1/3}\,\EE Z_n\ge c$ implies $\PP(Z_n\ge c'n^{1/3})\to1$ for every $c'<c$, as soon as we know that $Z_n$ is of order $n^{1/3}$.
+
+\subsection{The counting bound}\label{sec:count}
+We prove \eqref{eq:267} and \cref{prop:X}. Let $m=bL$ and $x=cL$ with $0<b<c$. By \eqref{eq:count} and Markov's inequality, $\PP(Z_n\ge x)$ is at most $\binom nm(m!)^{-2}\binom xm^{-1}$. By Stirling's formula the logarithm of this, divided by $L$, tends to
+\[
+ 3b-2b\log b-c\log c+(c-b)\log(c-b).
+\]
+The derivative in $b$ vanishes where $b^2(c-b)=1$. For $b=2.5094$ and $c=b+b^{-2}$ the expression is about $-10^{-4}$ and $c=2.6682$. For $c=2.669$ and this $b$ it is negative, and it decreases in $c$. As $Z_n\le n$, \eqref{eq:267} follows. For $X_n$ replace $(m!)^{-2}$ by $p(m)$. By \eqref{eq:pm} this multiplies the bound by at most $6e^{4\sqrt{3m}}=e^{o(L)}$, so the exponent is the same. Hence $\PP(X_n\ge2.669\,n^{1/3})\to0$ exponentially fast in $L$, and as $X_n\le n$, \cref{prop:X} follows. \qed
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Locally optimal chains}
+In this section we work with a Poisson process of intensity $n=L^3$ on $[0,1]^4$. Give each point an independent uniform mark in $[0,1]$. Among the chains of maximal size take the one, $A$, with the smallest sum of marks; it is almost surely unique. It has two properties.
+\begin{enumerate}
+\item[(M1)] Every point outside $A$ conflicts with a point of $A$.
+\item[(M2)] Let $p\in A$, and let $q\notin A$ conflict with $p$ and with no other point of $A$. Then the mark of $q$ is not smaller than that of $p$.
+\end{enumerate}
+\phantomsection\label{def:Ek}So $\PP(Z^L=k)\le E_k$, where $E_k$ is the expected number of chains of size $k$ with (M1) and (M2).
+
+Let $A$ be a chain with $k$ points, numbered $1,\dots,k$ by $x$. Let $g_0,\dots,g_k$ be the gaps of the coordinate $x$, with the ends $0$ and $1$ included, and let $g_0',\dots,g_k'$ be the gaps of $x'$. A pair $(x,x')$ is without conflict with all points of $A$ if and only if it lies in one of the $k+1$ rectangles between consecutive points. Their total area is
+\[
+ V_x=\sum_{i=0}^kg_ig_i' .
+\]
+If point $i$ is removed, two of the rectangles merge. So the area of the pairs that conflict with point $i$ only is
+\[
+ C_i=g_{i-1}g_i'+g_ig_{i-1}'\qquad(1\le i\le k).
+\]
+Let $h_j,h'_j,V_y,D_j$ be the same quantities for $y,y'$, where the points are now numbered by $y$, and let $\pi(i)$ be the $y$-number of point $i$.
+
+By (M1) the process has no further point in a set of volume $V_xV_y$. Let $t_i$ be the mark of point $i$. By (M2) there is no point with mark below $t_i$ whose $x$-part conflicts with $i$ only and whose $y$-part has no conflict, or the other way round. The volume of this set is $C_iV_y+V_xD_{\pi(i)}$. All these sets are disjoint, because each $q$ determines the set of points of $A$ with which it conflicts. Put
+\begin{equation}\label{eq:phi}
+ \phi(r)=\int_0^1e^{-rt}\,dt=\frac{1-e^{-r}}r .
+\end{equation}
+The multivariate Mecke formula~\cite[Theorem 4.4]{LP} and integration over the $t_i$ give
+\begin{equation}\label{eq:E1}
+ E_k\le\frac{n^k}{(k!)^4}\sum_\pi\EE\Bigl[e^{-nV_xV_y}\prod_{i=1}^k\phi\bigl(nV_yC_i+nV_xD_{\pi(i)}\bigr)\Bigr].
+\end{equation}
+Here the four vectors of gaps are independent and uniform on simplices. The factor $(k!)^{-4}$ is the product of the volumes of the four simplices.
+
+By the Cauchy--Schwarz inequality $\phi(r+s)\le\phi(2r)^{1/2}\phi(2s)^{1/2}$. So the product in \eqref{eq:E1} is at most a quantity that does not depend on $\pi$, and
+\begin{equation}\label{eq:E2}
+ E_k\le\frac{n^k}{(k!)^3}\,\EE\Bigl[e^{-nV_xV_y}\prod_{i=1}^k\phi(2nV_yC_i)^{1/2}\prod_{j=1}^k\phi(2nV_xD_j)^{1/2}\Bigr].
+\end{equation}
+
+\subsection{Reduction to a finite check}\label{sec:cells}
+Write $k=cL$, $V_x=v/k$ and $V_y=u/k$. Then $nV_xV_y=kuv/c^3$ and $2nV_yC_i=(2u/c^3)k^2C_i$. Let $v\in[v_0,v_1]$ and $u\in[u_0,u_1]$, where $v_1$ and $u_1$ may be infinite. We call this event a \emph{cell}. On it replace $u$ by $u_0$ in the first product and $v$ by $v_0$ in the second; $\phi$ is decreasing. The two products are then independent, and the expectation in \eqref{eq:E2} restricted to the cell is at most
+\[
+ e^{-ku_0v_0/c^3}\,W(v_1,2u_0/c^3)\,W(u_1,2v_0/c^3),\qquad W(v_1,m)=\EE\Bigl[\one\{kV_x\le v_1\}\prod_{i=1}^k\phi(mk^2C_i)^{1/2}\Bigr].
+\]
+
+\begin{lemma}\label{lem:W}
+Let $0\le s<1$ and $\theta\ge0$, with $\theta=0$ if $v_1=\infty$. Let $e_1,e_2,e_1',e_2'$ be independent standard exponential variables and put
+\begin{equation}\label{eq:Lam}
+ \Lambda(s,\theta,m)=\EE\Bigl[e^{s(e_1+e_2+e_1'+e_2')-\theta(e_1e_1'+e_2e_2')}\,\phi\bigl(m(e_1e_2'+e_2e_1')\bigr)\Bigr].
+\end{equation}
+Then $W(v_1,m)\le Ck^C\exp\bigl(k\,[\tfrac12\log\Lambda(s,\theta,m)-2s+\theta v_1]\bigr)$, where $C$ depends on $s$, $\theta$ and $v_1$, but not on $k$ or $m$. For $v_1=\infty$ the term $\theta v_1$ is read as $0$.
+\end{lemma}
+\begin{proof}
+Let $e_0,\dots,e_k,e_0',\dots,e_k'$ be independent standard exponential variables with sums $T=\sum e_i$ and $T'=\sum e'_i$. Then $e/T$ is uniform on the simplex and independent of $T$, so we may take $g=e/T$ and $g'=e'/T'$. The event $J=\{T,T'\in[k,k+1]\}$ has probability at least $c/k$ and is independent of $(g,g')$. Hence
+\[
+ W\le Ck\,\EE\Bigl[\one_J\,\one\{kV_x\le v_1\}\prod_i\phi(mk^2C_i)^{1/2}\Bigr].
+\]
+On $J$ we have $kg_i\ge\lambda e_i$ and $kg_i'\ge\lambda e_i'$ with $\lambda=k/(k+1)$. The function $r\phi(r)$ is increasing, so $\phi(\lambda^2r)\le\lambda^{-2}\phi(r)$. With $\alpha_i=\phi(m(e_{i-1}e_i'+e_ie_{i-1}'))$ we get
+\[
+ \prod_i\phi(mk^2C_i)^{1/2}\le\lambda^{-k}\prod_i\alpha_i^{1/2}\le e\prod_i\alpha_i^{1/2}.
+\]
+If also $kV_x\le v_1$, then $\sum e_ie_i'=TT'V_x\le(k+1)^2v_1/k\le kv_1+3v_1$. So the indicator of this event is at most $\exp(\theta(kv_1+3v_1-\sum e_ie_i'))$. Finally $1\le\exp(s(T-k)+s(T'-k))$ on $J$. With $\beta_i=\exp(s(e_i+e_i')-\theta e_ie_i')$ this gives
+\[
+ W\le Ck\,e^{k(\theta v_1-2s)}\,\EE\Bigl[\prod_{i=0}^k\beta_i\prod_{i=1}^k\alpha_i^{1/2}\Bigr].
+\]
+By the Cauchy--Schwarz inequality the expectation is at most the geometric mean of
+\[
+ \EE\Bigl[\prod_{i=0}^k\beta_i\prod_{i\text{ odd}}\alpha_i\Bigr]\qquad\text{and}\qquad\EE\Bigl[\prod_{i=0}^k\beta_i\prod_{i\text{ even}}\alpha_i\Bigr].
+\]
+In each of these two means the factors $\alpha_i$ involve disjoint pairs $\{i-1,i\}$ of indices. Each pair contributes a factor $\Lambda$, and each index that is not in a pair contributes $\EE\beta_i\le(1-s)^{-2}$.
+The two means together contain $k$ pairs and two single indices. So their geometric mean is at most $\Lambda^{k/2}(1-s)^{-2}$.
+\end{proof}
+
+By Stirling's formula $n^k(k!)^{-3}\le(e/c)^{3k}$. Let $\Psi(v,m)$ be the value of $\frac12\log\Lambda(s,\theta,m)-2s+\theta v$ for some admissible choice of $s$ and $\theta$. On a cell the exponent per point is at most
+\begin{equation}\label{eq:cell}
+ 3-3\log c-\frac{u_0v_0}{c^3}+\Psi\Bigl(v_1,\frac{2u_0}{c^3}\Bigr)+\Psi\Bigl(u_1,\frac{2v_0}{c^3}\Bigr).
+\end{equation}
+For $v\le\frac12$ we bound the second product and $e^{-nV_xV_y}$ by $1$, and the exponent is at most $3-3\log c+\Psi(\frac12,0)$. The same holds for $u\le\frac12$.
+
+For $k\ge2.73L$ we use $E_k\le n^k(k!)^{-3}\le(e/2.73)^{3k}$, and the sum over these $k$ is exponentially small in $L$.
+
+\begin{proof}[Proof of \cref{thm:upper}]
+By \cref{sec:upcomp} there is a finite cover of $\{u,v\ge\frac12\}$ by cells, and $d_0>0$, such that for every $c\in[2.59,2.73]$ the exponent \eqref{eq:cell} on each cell, and the exponent for $v\le\frac12$ or $u\le\frac12$, is at most $-d_0$. The choices of $s$, $\theta$ and $v_1$ are finitely many, and the constant of \cref{lem:W} does not depend on $m$, so the constants are uniform in $c$. Hence $\PP(Z^L\ge2.59L)\le CL^Ce^{-d_1L}$ for some $d_1>0$. The first claim follows from \eqref{eq:dep}, and the second because $\EE[Z_n;Z_n\ge2.59L]\le n\,\PP(Z_n\ge2.59L)$.
+\end{proof}
+
+\subsection{The computation}\label{sec:upcomp}
+Integrate \eqref{eq:Lam} over $e_1',e_2'$ first and write $g=e_1$, $h=e_2$. Then
+\[
+ \Lambda(s,\theta,m)=\int_0^1\!\!\int_0^\infty\!\!\int_0^\infty\frac{e^{-(1-s)(g+h)}}{(1-s+\theta g+tmh)(1-s+\theta h+tmg)}\,dg\,dh\,dt .
+\]
+Let $r(t,g,h)$ be the reciprocal of the denominator. Each of the two factors of the denominator is positive and affine in each variable. So $\log r$ is convex in each variable, and so is $r$; also $r$ is nonincreasing in each variable. It follows that $r$ is at most its piecewise linear interpolation between nodes in $g$, then in $h$, then in $t$. Beyond the last node, $g=20$, it is at most its value there. This gives
+\[
+ \Lambda\le\sum_{i,j,l}w_iw_jq_l\,r(t_l,g_i,g_j),
+\]
+where $w_i$ is the integral of $e^{-(1-s)g}$ against the $i$th hat function and $q_l$ are the weights of the trapezoid rule for $t=0,\frac18,\dots,1$. The $w_i$ have closed forms. The program \texttt{upper.py} computes them with $40$ digits and rounds up. The sum has fewer than $10^4$ terms, all of them positive, and is computed in double precision. Its relative error is far below the factor $1+10^{-10}$ by which we multiply. The numbers $s$ and $\theta$ are decimals with three digits, and every choice gives a valid bound. We use the values in \cref{tab:st}, with linear interpolation in $v_1$ and rounding to three digits. For $v_1=\infty$ we take $s=0.052$ and $\theta=0$.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccccccc}
+\toprule
+$v_1$ & $0.5$ & $0.55$ & $0.6$ & $0.65$ & $0.7$ & $0.75$ & $0.8$ & $0.85$ & $0.9$ & $0.95$ & $1$\\
+\midrule
+$s$ & $0.543$ & $0.505$ & $0.461$ & $0.411$ & $0.361$ & $0.311$ & $0.261$ & $0.204$ & $0.153$ & $0.096$ & $0.052$\\
+$\theta$ & $0.993$ & $0.836$ & $0.692$ & $0.561$ & $0.455$ & $0.355$ & $0.268$ & $0.186$ & $0.117$ & $0.055$ & $0.005$\\
+\bottomrule
+\end{tabular}
+\caption{Values of $s$ and $\theta$ used in \cref{lem:W}.}\label{tab:st}
+\end{table}
+
+The cells are products of the intervals $[\frac12+\frac j{40},\frac12+\frac{j+1}{40}]$, $0\le j<20$, and $[1,\infty)$. An interval $[c_1,c_2]$ of values of $c$ is treated at once: $3-3\log c$ is taken at $c_1$ and the other terms at $c_2$. This is an upper bound, because $\phi$ is decreasing and so $\Psi$ is nonincreasing in $m$. \Cref{tab:upper} shows the result. All exponents are negative, which completes the proof of \cref{thm:upper}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+$c$ & largest exponent for $u,v\ge\frac12$ & exponent for $u\le\frac12$ or $v\le\frac12$\\
+\midrule
+$[2.59,2.61]$ & $-0.0014$ & $-0.054$\\
+$[2.61,2.63]$ & $-0.0215$ & $-0.077$\\
+$[2.63,2.65]$ & $-0.0414$ & $-0.100$\\
+$[2.65,2.67]$ & $-0.0612$ & $-0.123$\\
+$[2.67,2.69]$ & $-0.0810$ & $-0.146$\\
+$[2.69,2.71]$ & $-0.1006$ & $-0.168$\\
+$[2.71,2.73]$ & $-0.1202$ & $-0.190$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for the exponent per point, computed by \texttt{upper.py}.}\label{tab:upper}
+\end{table}
+
+\section{The lower bound}\label{sec:lower}
+We choose the points in two steps. First we keep the points whose coordinates $x$ and $x'$ are close to each other, and among them we take the longest chain for $y,y'$ alone. This step does not look at $x$ and $x'$, so the chosen points still have independent uniform positions near the diagonal of the $(x,x')$-plane. In the second step we take the longest chain for $x,x'$ among them.
+
+\subsection{Two steps}
+\phantomsection\label{def:strip}Let $h=\frac17$. The \emph{cell} $(i,j)$ is the square $[ih,(i+1)h)\times[jh,(j+1)h)$. We call $i$ its row; so $i$ belongs to $x$ and $j$ to $x'$. Let $D_L\subset[0,L]^2$ be the union of the cells $(i,j)$ in $[0,L]^2$ with $i-7\le j\le i+6$. Each row has at most $14$ cells, and all rows except a bounded number have $14$. So $|D_L|=2L+O(1)$. For $\rho>0$ let $\ell_\rho(L)$ be the largest size of a subset of a Poisson process of intensity $\rho$ on $D_L$ that is totally ordered by $\ll$.
+
+\begin{lemma}\label{lem:two}
+If $\rho<\sqrt2$, then $\liminf_{L\to\infty}L^{-1}\,\EE Z^L\ge\liminf_{L\to\infty}L^{-1}\,\EE\,\ell_\rho(L)$.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of points $w$ of $\Pi$ with $w^x\in D_L$. It is a Poisson variable with mean $|D_L|\,L^2/L=2L^2+O(L)$. Given $N$, the parts $w^x$ of these points are independent and uniform on $D_L$, the parts $w^y$ are independent and uniform on $[0,L]^2$, and the two families are independent. Among these points choose a largest set whose parts $w^y$ are totally ordered by $\ll$, by a rule that depends on the parts $w^y$ only. Let $J$ be its size. Given $N$, this is the length of the longest increasing subsequence of a uniform random permutation of $N$ elements. By the theorem of Logan and Shepp~\cite{LS} and Vershik and Kerov~\cite{VK}, $J/\sqrt N\to2$ in probability, and hence $J/L\to2\sqrt2$ in probability.
+
+Given all parts $w^y$, the parts $w^x$ of the $J$ chosen points are independent and uniform on $D_L$. Take a largest subset of the chosen points whose parts $w^x$ are totally ordered by $\ll$. It is a chain. Let $J'$ be an independent Poisson variable with mean $\rho|D_L|=2\rho L+O(1)$. After adding further independent uniform points if necessary, the first $J'$ points form a Poisson process of intensity $\rho$ on $D_L$, and if $J'\le J$ then its longest chain is not longer than the one just chosen. Therefore
+\[
+ \EE Z^L\ge\EE\,\ell_\rho(L)-\EE[J';J'>J].
+\]
+Since $2\rho<2\sqrt2$, we have $\PP(J'>J)\to0$, and the last term is $o(L)$ by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\subsection{A Markov chain on occupied cells}
+Let $S$ be a finite subset of $D_L$ in which no two points have a coordinate in common. Go through $S$ in the order of $x$, and for $l\ge1$ let $t_l$ be the smallest value of $x'$ at the end of a totally ordered set of $l$ points found so far. Then $t_1<t_2<\cdots$. A new point $(x,x')$ changes this list in one way: the smallest entry larger than $x'$ is replaced by $x'$, and if there is none, $x'$ is appended. At the end the length of the list is the size of the largest totally ordered subset. This is the usual algorithm for the longest increasing subsequence; see Aldous and Diaconis~\cite{AD}.
+
+For two increasing lists $t,\hat t$ write $t\preceq\hat t$ if $\hat t$ is not longer than $t$ and $t_l\le\hat t_l$ for every entry of $\hat t$. This relation is kept when the same $x'$ is inserted into both lists. To see this, put $t_0=-\infty$, and $t_l=\infty$ if $l$ is larger than the length. If the insertion puts $x'$ in place $l$ of $\hat t$, then $t_{l-1}\le\hat t_{l-1}<x'$, so the new entry $t_l$ is at most $x'$. All other entries of $\hat t$ stay the same, and entries of $t$ do not increase. The relation is also kept if the insertion is made in $t$ only, or if entries of $\hat t$ are increased and $\hat t$ stays an increasing list. So we may round the positions up and leave out points, and the length of $\hat t$ is a lower bound for the length of $t$.
+
+\phantomsection\label{def:state}We use this as follows. For the row $i$ the \emph{window} consists of the $14$ cells with $i-7\le j\le i+6$. We consider only the rows in which all these cells belong to $D_L$. The list $\hat t$ is empty at the beginning. In each row we use only the first nine points in the order of $x$. At any time $\hat t$ has at most one entry in each interval $[jh,(j+1)h)$. We say that $j$ is \emph{occupied} if there is one, and use the following rule for a point whose coordinate $x'$ lies in the $j$th interval.
+\begin{itemize}
+\item[(R1)] If $j$ is not occupied, insert $x'$ into $\hat t$.
+\item[(R2)] If $j$ is occupied by an entry $u$ and $x'<u$, replace $u$ by $x'$. Then increase this entry to a new value in the $j$th interval.
+\item[(R3)] If $j$ is occupied by an entry $u$ and $x'>u$, increase $u$ to a new value in the $j$th interval. If moreover $j+1$ belongs to the window and is not occupied, insert into $\hat t$ a new value in the $(j+1)$st interval.
+\end{itemize}
+The new values in (R2) and (R3) are chosen so that the entries of $\hat t$ in the window are always independent and uniform in their intervals, given the occupied sets and the lengths of $\hat t$ up to that time. This is possible by induction. In (R1) the new entry $x'$ is uniform and independent of the others. In (R2) and (R3) the variables $u$ and $x'$ are independent and uniform in the same interval, so each of the two cases has probability $\frac12$. In both cases the smaller of the two is the entry that is increased. Its law is that of the minimum of two independent uniform variables, whichever of the two it is. If it lies at the fraction $m$ of the interval, then $1-(1-m)^2\ge m$ is uniform on $[0,1]$, so the entry can be increased to a uniform variable that is independent of all the others. In (R3) the value in the $(j+1)$st interval is chosen uniformly and independently. It is larger than $x'$, so its insertion is allowed: it amounts to inserting $x'$ and increasing the result.
+
+After the row $i$ the window moves by one cell. The interval that leaves it receives no more points, and the entries in it are not changed any more. The interval that enters is not occupied. All entries of $\hat t$ lie in intervals up to the end of the window, since they were in an earlier window. So an insertion in the interval $j$ moves the entry from the next occupied interval of the window to $j$, and if there is no occupied interval after $j$ in the window, the length of $\hat t$ grows by one.
+
+\phantomsection\label{def:gain}Hence the occupied subset of the window at the beginning of a row is a Markov chain with $2^{14}$ states, and the growth of $\hat t$ in a row, which we call the \emph{gain}, depends only on the state and on what happens in the row. The number of points in a row is a Poisson variable with mean $14h^2\rho=\frac27\rho$. Let $\rho=1.41421<\sqrt2$, so the mean is $0.40406$.
+
+\begin{lemma}\label{lem:cert}
+There is a function $f\ge0$ on the set of states such that, for each state $s$ at the beginning of a row, with $s'$ the state at the beginning of the next row,
+\[
+ \EE_s[\mathrm{gain}+f(s')]\ge f(s)+\gamma,\qquad \gamma=1.664\,h .
+\]
+\end{lemma}
+\begin{proof}
+This is a finite check, which is made by the program \texttt{lower.py}. The function $f$ is found by iteration in floating point arithmetic and is then rounded down to multiples of $2^{-24}$. For this $f$ the inequality is verified for all $2^{14}$ states in integer arithmetic. For a function $g$ on the states let $Tg(s)$ be the expectation of the gain plus $g$ of the new state after one point has fallen in a uniform cell of the window. The operator $T$ is monotone. Let $g_0(s)$ be the value of $f$ at the state $s$ after the shift of the window, and $g_{k+1}=Tg_k$. The left side of the inequality is $\sum_{k\le9}q_kg_k(s)$, where $q_k$ is the probability of $k$ points for $k\le8$ and $q_9$ is the probability of at least nine. In the program each $g_k$ is rounded down to a multiple of $2^{-24}$ and each $q_k$ to a multiple of $2^{-32}$; the lower bounds for $q_k$ come from rational bounds for $e^{-0.40406}$. Since $f\ge0$ and the gain is nonnegative, all these roundings make the left side smaller. No integer in the computation exceeds $2^{62}$. The smallest difference between the two sides is more than $10^{-4}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:lower}]
+Let $m$ be the number of rows that we use, so $m=L/h+O(1)$. Adding the inequality of \cref{lem:cert} over these rows gives $\EE\,\ell_\rho(L)\ge m\gamma-\max f=1.664\,L-O(1)$. By \cref{lem:two} and \eqref{eq:dep2} we get $\liminf n^{-1/3}\,\EE Z_n\ge1.664$. By \cref{prop:conc} and \cref{thm:upper} it follows that $\PP(Z_n\ge1.66\,n^{1/3})\to1$. As $Z_n\le X_n$, both statements hold for $X_n$ as well.
+\end{proof}
+
+\Cref{lem:two} holds in the same way for other sets near the diagonal, with $\sqrt2$ replaced by $2/\sqrt A$ if the set has area $AL+o(L)$. In simulations the strips $|x'-x|\le w$ with $w$ between $1$ and $1.4$ all give about $1.68$, and wider or narrower strips give less (\texttt{strip\_simulation.py}). So little is lost in \cref{lem:cert}, and a better constant needs a different choice of points.
+
+\section{Rules that accept points one after another}\label{sec:rules}
+The greedy rule goes through the points in a certain order and accepts some of them. In this section we show that for such rules the conflicts in $x$ and in $y$ are nearly independent.
+
+\subsection{The circle model}
+\phantomsection\label{def:circle}Fix $R>0$ and let $L>100R$. Let $\mathbb T_L=\mathbb R/L\mathbb Z$. A point is now $w=(x,a,y,b,u,\mu)$ with places $x,y\in\mathbb T_L$, offsets $a,b\in[-R,R]$ and marks $u,\mu\in[0,1]$. Let $\Pi$ be a Poisson process of such points with intensity $L^{-1}\,dx\,da\,dy\,db\,du\,d\mu$. Two points conflict in $x$ if they do so for some lift of the places to the line. By \eqref{eq:near} the lifts then differ by at most $2R$. The same holds for $y$.
+
+The points of $\Pi$ with $x,x+a,y,y+b\in[0,L]$, where $x,y$ are taken in $[0,L)$, form a Poisson process with the law of the points of offsets at most $R$ in the scaled process of \cref{sec:poisson}. We call this the \emph{line model}. By \eqref{eq:near} a conflict in the line model is a conflict in the circle model. Conversely, let two points of the line model conflict in the circle model. If their places are at distance more than $2R$ from the cut $0$, then they conflict in the line model.
+
+\phantomsection\label{def:rule}A \emph{rule} consists of a time $\tau(w)\in[0,T]$, which is a function of $(a,b,u)$, and a threshold $\kappa(w)\in[0,1]$, which is a function of all coordinates except $\mu$. A point is \emph{active} if $\mu\le\kappa(w)$. We go through the points in the order of time and accept a point if and only if it is active and conflicts with no point accepted before. We assume that
+\begin{equation}\label{eq:T}
+ \text{the measure of }\{(a,b,u):\tau\in dt\}\text{ is at most }M\,dt .
+\end{equation}
+The numbers $T,M,R$ are fixed and $L\to\infty$. Constants $C$ depend on $R,T,M$ only, and in particular not on $\kappa$.
+
+\subsection{Comparison of two clusters}
+\phantomsection\label{def:source}A \emph{source} $U$ is a set of points that is given by a condition $\tau<t_U$ and a condition on places and offsets. We use two kinds.
+\begin{itemize}
+\item For a point $z$ let $U_z$ be the set of all $p$ with $\tau(p)<\tau(z)$ that conflict with $z$.
+\item An \emph{$x$-window} is a set of the form $\{p:\tau(p)<t,\ p^x\in U_0\}$, where the places of the elements of $U_0$ lie in an interval of length $\ell$. A \emph{$y$-window} is defined in the same way.
+\end{itemize}
+We say that $U$ is \emph{free} if no accepted point lies in $U$. A \emph{chain of descent} from $U$ is a sequence $p_1,\dots,p_j$ of points of $\Pi$ with $p_1\in U$, such that $p_{i+1}$ conflicts with $p_i$ and $\tau(p_1)>\tau(p_2)>\dots$. The \emph{cluster} $\mathcal C_U(\Pi)$ is the set of all points on such sequences.
+By induction in time, whether a point of $\mathcal C_U$ is accepted depends only on $\mathcal C_U$. So $\one\{U\text{ free}\}=f_U(\mathcal C_U(\Pi))$ with a function $f_U$ that does not depend on $\Pi$.
+
+For a finite set $S$ let $\mathcal V_U(S)$ be the set of all points $p$ that lie in $U$ or conflict with some $s\in S$ with $\tau(s)>\tau(p)$. Then
+\begin{equation}\label{eq:cluster}
+ \mathcal C_U(\Pi)=S\iff S\subseteq\Pi,\ \mathcal C_U(S)=S\text{ and }\Pi\setminus S\text{ has no point in }\mathcal V_U(S).
+\end{equation}
+
+\phantomsection\label{def:linked}Let $U,W$ be sources and let $\Pi'$ be an independent copy of $\Pi$. Let $p_1,\dots,p_j$ be a chain of descent from $U$ in $\Pi$ and let $q_1,\dots,q_m$ be one from $W$ in $\Pi'$, where $j,m\ge0$ and $j+m\ge1$. We call the pair \emph{linked} if one of the following holds: $j,m\ge1$ and $p_j$ conflicts with $q_m$; or $j=0$ and $q_m\in U$; or $m=0$ and $p_j\in W$. Let $N(U,W)$ be the number of linked pairs.
+
+\begin{lemma}\label{lem:compare}
+$\bigl|\PP(U\text{ free},W\text{ free})-\PP(U\text{ free})\,\PP(W\text{ free})\bigr|\le\EE N(U,W)$.
+\end{lemma}
+\begin{proof}
+Let $S=\mathcal C_U(\Pi)$. By \eqref{eq:cluster} and the independence of a Poisson process on disjoint sets, given $S$ the rest $\Pi\setminus S$ is a Poisson process on the complement of $\mathcal V_U(S)$. So the pair $(S,\Pi)$ has the law of $(S,S\cup(\Pi'\setminus\mathcal V_U(S)))$. Hence
+\begin{align*}
+ \PP(U\text{ free},W\text{ free})&=\EE\bigl[f_U(S)\,\one\{W\text{ free in }S\cup(\Pi'\setminus\mathcal V_U(S))\}\bigr],\\
+ \PP(U\text{ free})\,\PP(W\text{ free})&=\EE\bigl[f_U(S)\,\one\{W\text{ free in }\Pi'\}\bigr].
+\end{align*}
+Let $S'=\mathcal C_W(\Pi')$. Suppose that $S'$ has no point in $\mathcal V_U(S)$ and that $S$ has no point in $\mathcal V_W(S')$. Then $S'$ is contained in the configuration $S\cup(\Pi'\setminus\mathcal V_U(S))$, and no other point of this configuration lies in $\mathcal V_W(S')$. By \eqref{eq:cluster} the cluster of $W$ in it is $S'$ as well, and the two indicators agree.
+In the remaining case some $q\in S'$ lies in $U$ or conflicts with a point of $S$, or some $p\in S$ lies in $W$ or conflicts with a point of $S'$. Each of these gives a linked pair.
+\end{proof}
+
+\begin{lemma}\label{lem:chains}
+\begin{enumerate}
+\item[(i)] Let $U$ be an $x$-window and $W$ a $y$-window with places in intervals of length at most $\ell$. Then $\EE N(U,W)\le C(\ell)/L$.
+\item[(ii)] The mean number of chains of descent from an $x$-window with places in an interval of length $\ell$ is at most $C(\ell)$.
+\item[(iii)] $L^{-2}\iint\bigl[\EE N(U_z,U_w)+\one\{z,w\text{ conflict}\}\bigr]\,dz\,dw\le CL$, where the integral is over all pairs of points of the circle model.
+\item[(iv)] Let $H$ be the set of points with $x$ or $y$ at distance at most $4R$ from the cut. Then $L^{-1}\int\EE[\#\{\text{chains of descent from }U_z\text{ with last point in }H\}]\,dz\le C$. Here $\#$ stands for the number of elements.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the Mecke formula each mean is a sum over $j,m$ of integrals over the positions of the points, and each point has the weight $1/L$. Consecutive points of a linked pair conflict, in $x$ or in $y$. Fix for each link which of the two occurs; this costs a factor $2$ per link. By \eqref{eq:near} a link of type $x$ restricts the difference of two places $x$ to an interval of length $4R$, and the same holds for $y$.
+
+(i) The links form a path $U-p_1-\dots-p_j-q_m-\dots-q_1-W$ with $j+m$ points and $j+m+1$ links. The link at $U$ is of type $x$ and restricts one place $x$ to an interval of length at most $\ell$. The link at $W$ is of type $y$ and restricts one place $y$ in the same way. The links of type $x$ form a forest on the points and one fixed node $U$. The links of type $y$ form a forest on the points and one fixed node $W$. Integrate along the forests. Each link replaces a factor $L$ by at most $4R+\ell$. So the places contribute at most $L^{2(j+m)-(j+m+1)}(4R+\ell)^{j+m+1}$. By \eqref{eq:T} and the order of the times along each chain, the offsets and marks contribute at most $(MT)^{j+m}/(j!\,m!)$. With the weight $L^{-(j+m)}$ the total is
+\[
+ \frac1L\,\frac{(4R+\ell)^{j+m+1}(2MT)^{j+m}}{j!\,m!},
+\]
+and the sum over $j,m$ is at most $C(\ell)/L$. This remains true if both windows are attached to the same point: its places $x$ and $y$ are fixed nodes in two different forests.
+
+(ii) For one chain there are $j$ points and $j$ links, and the powers of $L$ are $L^{-j}L^{2j-j}=1$.
+
+(iii) Now $z$ and $w$ are points of the path as well. There are $j+m+2$ points, $j+m+1$ links and no fixed node. The path is a tree, so its links of each type form a forest. The powers of $L$ are $L^{-(j+m+2)}L^{2(j+m+2)-(j+m+1)}=L$, times a summable factor. The term where $z$ and $w$ conflict is the case $j=m=0$.
+
+(iv) There are $j+1$ points with $z$, and $j$ links. The last point has $x$ or $y$ in a fixed interval of length $8R$, which is one more restriction. The powers of $L$ are $L^{-(j+1)}L^{2(j+1)-(j+1)}=1$, times a summable factor.
+\end{proof}
+
+By \cref{lem:compare} and \cref{lem:chains}(i), if $U$ is an $x$-window and $W$ is a $y$-window with places in intervals of length at most $\ell$, then
+\begin{equation}\label{eq:indep}
+ \bigl|\PP(U\text{ free},W\text{ free})-\PP(U\text{ free})\,\PP(W\text{ free})\bigr|\le C(\ell)/L .
+\end{equation}
+
+\begin{lemma}\label{lem:var}
+Let $\mathcal N$ be the number of accepted points in the circle model, and $\mathcal N_0$ the number accepted when the rule is applied to the line model with the same points. Then $\operatorname{Var}\mathcal N\le CL$ and $\EE|\mathcal N-\mathcal N_0|\le C$.
+\end{lemma}
+\begin{proof}
+By the Mecke formula $\EE\,\mathcal N(\mathcal N-1)$ is $L^{-2}$ times the integral over $z,w$ of the probability that both are accepted in $\Pi\cup\{z,w\}$. By symmetry we may assume $\tau(z)<\tau(w)$. Then $w$ has no influence on $z$, and $z$ is accepted if and only if it is active and $U_z$ is free in $\Pi$. The point $w$ is accepted if and only if it is active and $U_w$ is free in $\Pi\cup\{z\}$. This is the same as in $\Pi$, unless $z$ conflicts with $w$ or with a point of $\mathcal C_{U_w}(\Pi)$ of later time than $z$.
+In the second case there is a chain of descent from $U_w$ whose last point conflicts with $z$. So by \cref{lem:compare} the probability that both are accepted differs from the product of the two probabilities by at most
+\[
+ \EE N(U_z,U_w)+\one\{z,w\text{ conflict}\}+\EE\,\#\{\text{chains of descent from }U_w\text{ whose last point conflicts with }z\}.
+\]
+The last term is of the form treated in \cref{lem:chains}(iii) with $j=0$. So $\operatorname{Var}\mathcal N\le\EE\,\mathcal N+CL\le CL$.
+
+A point $z$ of the line model outside $H$ has the same status in both models, unless a chain of descent from $U_z$ in the circle model has its last point in $H$. Otherwise the whole cluster lies outside $H$, so all its points belong to the line model and have the same conflicts in both. So $\EE|\mathcal N-\mathcal N_0|$ is at most the bound in \cref{lem:chains}(iv) plus the mean number of points in $H$, which is bounded.
+\end{proof}
+
+\section{The greedy rule}\label{sec:greedy}
+\subsection{The equation}
+For the greedy rule the time of a point is $\tau=|a|+|b|$, and $\kappa=1$. For $z_1,z_2\in\mathbb R^2$ with $z_1\le z_2$ in both coordinates and offsets in $[-S,S]$ let
+\begin{equation}\label{eq:A}
+ A(z_1,z_2)=\{z=(x,x+a):|a|\le S,\ \text{not }z\ll z_1,\ \text{not }z_2\ll z\}.
+\end{equation}
+So $A(z,z)$ is the set of pairs that conflict with $z$. Let $z_1\wedge q$ and $z_2\vee q$ be the minimum and the maximum in each coordinate. If the offsets of $z_1,z_2,q$ are in $[-S,S]$, then so are those of $z_1\wedge q$ and $z_2\vee q$. Consider, for $0\le s\le S$, the equation
+\begin{equation}\label{eq:Q}
+ -\frac{\partial}{\partial s}Q_s(z_1,z_2)=2\int_{-s}^s\!da\,P_s(s-|a|)\int\!dx\ \one\{q\in A(z_1,z_2)\}\,Q_s(z_1\wedge q,z_2\vee q)
+\end{equation}
+with $Q_0=1$. Here $q=(x,x+a)$, and $P_s(|a|)=Q_s(z,z)$ for $z$ of offset $a$. The left side is the rate at which the probability of having no blocking point decreases. A point $w$ with $w^x=q$ can only be accepted at time $s$ if nothing blocks it in $y$, which gives the factor $P_s$, and if nothing blocks it in $x$, which gives the change of arguments. Let
+\begin{equation}\label{eq:cgr}
+ \cgr(S)=4\int_0^S\!ds\int_0^s\!da\,P_s(a)\,P_s(s-a),\qquad\cgr=\sup_S\cgr(S).
+\end{equation}
+
+\begin{lemma}\label{lem:Q}
+Equation \eqref{eq:Q} has exactly one solution with $0\le Q\le1$ that is invariant under translations of $(z_1,z_2)$ along the diagonal and under the exchange of the two coordinates. For the greedy rule in the circle model with $R=S$ let $Q^L_s(z_1,z_2)$ be the probability that no point accepted before time $s$ has its $x$-part in $A(z_1,z_2)$. Then $Q^L_s(z_1,z_2)\to Q_s(z_1,z_2)$, uniformly for $s\le S$ and $z_2-z_1$ bounded.
+\end{lemma}
+\begin{proof}
+We remove the points with $|a|+|b|>S$, which have no influence before time $S$. Then \eqref{eq:T} holds with $T=S$ and $M=4S$.
+
+\emph{Step 1: $Q^L$ satisfies \eqref{eq:Q} up to an error of order $1/L$.} By the Mecke formula $-\partial_sQ^L_s$ is $1/L$ times the integral, over the points $w$ of time $s$ with $q=w^x\in A(z_1,z_2)$, of the probability of the following event for the points accepted before $s$: none has its $x$-part in $A(z_1,z_2)$, none conflicts with $w$ in $x$, and none conflicts with $w$ in $y$.
+
+The first two conditions together say that no accepted $x$-part lies in $A(z_1\wedge q,z_2\vee q)$. To see this, let $p$ be an accepted $x$-part. By the first condition $p\ll z_1$ or $z_2\ll p$, and by the second $p\ll q$ or $q\ll p$. If $p\ll z_1$ and $q\ll p$, then $q\ll z_1$, against $q\in A(z_1,z_2)$. If $z_2\ll p$ and $p\ll q$, then $z_2\ll q$, which is also impossible. So either $p\ll z_1\wedge q$ or $z_2\vee q\ll p$. The converse is clear.
+
+By \eqref{eq:indep} the probability is $Q^L_s(z_1\wedge q,z_2\vee q)\,P^L_s(|b|)+O(1/L)$, where $P^L_s(|b|)$ is the probability that no accepted point conflicts in $y$ with a point of offset $b$. By symmetry this is $Q^L_s(z,z)$ for $z$ of offset $b$, and it depends on $|b|$ only. The integral over $y$ gives $L$. The set $|a|+|b|\in ds$ contributes $2\,da\,ds$ with $|a|<s$. This is \eqref{eq:Q} with an error at most $C(d)/L$, where $d$ is the difference of the first coordinates of $z_2$ and $z_1$.
+
+\emph{Step 2: stability.} If $q\in A(z_1,z_2)$, then its first coordinate is at least that of $z_1$ minus $2S$ and at most that of $z_2$ plus $2S$. So the total mass in \eqref{eq:Q} is at most $4S(d+4S)$, and $d$ grows by at most $4S$ when $(z_1,z_2)$ is replaced by $(z_1\wedge q,z_2\vee q)$. Let $Q,\tilde Q$ satisfy \eqref{eq:Q} up to errors $\frac12e(d)$ on the right side, with values in $[0,1]$. Let $\Delta_s(d)$ be the supremum of $|Q-\tilde Q|$ over times up to $s$ and arguments with difference at most $d$. For $s_0\le s$
+\[
+ \Delta_s(d)\le\Delta_{s_0}(d)+S\,e(d)+8S(d+4S)\int_{s_0}^s\Delta_{s'}(d+4S)\,ds' .
+\]
+We iterate this $k_0$ times and use $\Delta\le1$ in the last step. This gives
+\[
+ \Delta_s(d)\le\sum_{k<k_0}\omega_k\,\bigl[\Delta_{s_0}+S\,e\bigr](d+4Sk)+\omega_{k_0},\qquad\omega_k=\frac{(s-s_0)^k}{k!}\prod_{j=0}^{k-1}8S\bigl(d+4S(j+1)\bigr).
+\]
+Here $\omega_k\le C_dk^{C_d}(32S^2(s-s_0))^k$. For $s-s_0\le1/(64S^2)$ the numbers $\omega_k$ are summable. So if $\Delta_{s_0}(d)$ and $e(d)$ tend to $0$ for each $d$, then so does $\Delta_s(d)$. Finitely many steps cover $[0,S]$.
+
+\emph{Step 3.} With $e=0$ Step 2 gives uniqueness. Applied to $Q^L$ and $Q^{L'}$ it shows that the $Q^L$ form a Cauchy family, uniformly for bounded $d$. The arguments that occur have differences at most $d+4Sk_0$, which is less than $L/2$ for large $L$. The limit solves \eqref{eq:Q}.
+\end{proof}
+
+By uniqueness $P_s$ does not depend on $S\ge s$. Moreover $P_s(a)$ is at least the limit of the probability that there is no point at all in conflict in $x$, which is positive. So $\cgr>0$.
+
+\subsection{Late points}
+\begin{lemma}\label{lem:late}
+There are $c,C>0$ such that for all $L\ge1$ and every interval $I\subseteq[0,L]$ the following holds in the scaled Poisson process on $[0,L]^4$. The probability that no point accepted by the greedy rule with time at most $1$ has both $x$-coordinates in $I$ is at most $Ce^{-c|I|}$. The same holds for $y$.
+\end{lemma}
+\begin{proof}
+Consider only points of time at most $1$. Their places $x$ have intensity at most $2$, and so have their places $y$. We call a point \emph{isolated} if no other such point is within distance $3$ of it in the place $x$, and none is within distance $3$ of it in the place $y$. By \eqref{eq:near} with $R=1$ an isolated point conflicts with no other point of time at most $1$, so it is accepted.
+
+Let $\rho\in(0,\frac19)$ be a small constant and $J=\lfloor\rho|I|\rfloor$. We may assume $J\ge1$. Choose $J$ disjoint intervals of length $9$ in $I$, which we call blocks. A block is \emph{good} if exactly one point has its place $x$ in it, and this place lies in the middle third. Blocks are good independently, with probability at least some $\rho_1>0$. Let $Y$ be the set of points with place $x$ in a block. Reveal all points outside $Y$, and for the points of $Y$ everything but the places $y$.
+\begin{itemize}
+\item The number of good blocks is at least $\rho_1J/2$ and $|Y|\le36J$, except with probability $2e^{-cJ}$.
+\item Let $F$ be the set of all $y\in[0,L]$ at distance more than $3$ from the places $y$ of all points outside $Y$. Cut $[0,L]$ into intervals of length $8$. Independently of each other, each of them contains no place $y$ of a point outside $Y$ with probability at least $e^{-16}$, and then it contributes a length $2$ to $F$. So $|F|\ge\rho_2L$ except with probability $e^{-cL}$, for $L$ large; for bounded $L$ the lemma is trivial.
+\end{itemize}
+Given this information, the places $y$ of the points of $Y$ are independent and uniform on intervals of length at least $L-1$. Let $X$ be the number of points in good blocks whose place $y$ is in $F$ and has no other point of $Y$ within distance $3$. These points are isolated and have both $x$-coordinates in $I$. A given point in a good block is counted with probability at least $\rho_2/2-36J\cdot7/L\ge\rho_2/4$ if $\rho$ is small, because $J\le\rho L$. So the conditional mean of $X$ is at least $\rho_1\rho_2J/8$.
+
+Moving one place $y$ changes $X$ by at most $5$. It affects the point itself and the counted points within distance $3$ of its old or its new position. Counted points are more than $3$ apart in $y$, so there are at most two of them near each position. McDiarmid's inequality~\cite{McDiarmid} gives
+\[
+ \PP(X=0)\le\exp\Bigl(-\frac{2(\rho_1\rho_2J/8)^2}{25\cdot36J}\Bigr)=e^{-cJ}.\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:greedy}}{Theorem 3}}
+\emph{Poisson points.} Let $G^L$ be the size of the greedy set in the scaled Poisson process and $G^L_S$ the number of its points of time at most $S$. The rule goes through the points in the order of time, so $G^L_S$ is the number of points accepted in the line model with $R=S$ if points of time above $S$ are discarded.
+
+In the circle model the mean number of accepted points is, by the Mecke formula, \eqref{eq:indep} and \cref{lem:Q},
+\[
+ \frac1L\,L^2\iint_{|a|+|b|\le S}\bigl[P_s(|a|)P_s(|b|)\bigr]_{s=|a|+|b|}\,da\,db+o(L)=(\cgr(S)+o(1))L .
+\]
+With \cref{lem:var} it follows that $G^L_S/L\to\cgr(S)$ in $L^1$.
+
+Let $S\ge1$ and let $z$ be a point with $|a|=\alpha$, $|b|=\beta$ and $\alpha+\beta>S$. Its $x$-coordinates bound an interval $I\subseteq[0,L]$ of length $\alpha$. A point with both $x$-coordinates inside $I$ conflicts with $z$ in $x$. So $z$ can be accepted only if no point accepted with time at most $1$ has both $x$-coordinates in $I$. The same holds for $y$. By \cref{lem:late} and $\min(p,q)\le\sqrt{pq}$ the probability that $z$ is accepted is at most $Ce^{-c(\alpha+\beta)/2}$. Hence
+\[
+ \EE[G^L-G^L_S]\le4L\iint_{\alpha+\beta>S}Ce^{-c(\alpha+\beta)/2}\,d\alpha\,d\beta=:L\,\delta(S),\qquad\delta(S)\to0\quad(S\to\infty).
+\]
+So $G^L/L\to\cgr$ in $L^1$ and $\cgr=\lim_{S\to\infty}\cgr(S)$. As $G^L\le Z^L$, \cref{thm:upper} gives $\cgr\le2.59$.
+
+\emph{From Poisson points to $n$ points.} Compare the first $n$ points of one sequence with the first $\nu$, where $\nu$ is Poisson with mean $n$. A given point has scaled time at most $S$ with probability at most $2S^2/L^2$, and $\EE|\nu-n|\le n^{1/2}=L^{3/2}$. So the points of time at most $S$ among the first $n$ and among the first $\nu$ coincide except with probability $O(S^2L^{-1/2})$. Let $G_{n,S}$ be the number of points of time at most $S$ in the greedy set of the first $n$ points. Then $G_{n,S}/L\to\cgr(S)$ in probability.
+
+For times above $S$ let $\pi(I)$ be the probability in \cref{lem:late} for $n-1$ points instead of $\nu$. (\cref{lem:late} holds with the same constants if the intensity is lowered by the factor $1-1/n$.) The coupling just used, with $S=1$, gives $\pi(I)\le Ce^{-c|I|}+CL^{-1/2}$. A Poisson variable with mean $n-1$ is equal to $n-1$ with probability at least $cn^{-1/2}$, so also $\pi(I)\le CL^{3/2}e^{-c|I|}$. The mean number of accepted points of time above $S$ is at most
+\[
+ 4L\iint_{\alpha+\beta>S}\min\{\pi(I_\alpha),\pi(I_\beta)\}\,d\alpha\,d\beta ,
+\]
+where $\pi(I_\alpha)$ stands for the largest value for an interval of length $\alpha$. For $\max(\alpha,\beta)\le C_1\log L$ use the first bound. This part of the integral is at most $C\delta(S)+CL^{-1/2}(\log L)^2$. For $\max(\alpha,\beta)>C_1\log L$ use the second bound for the longer interval. This part is at most $CL^{3/2}\int_{C_1\log L}^\infty2te^{-ct}\,dt$, which tends to $0$ if $C_1$ is large. So $\limsup L^{-1}\,\EE[G_n-G_{n,S}]\le C\delta(S)$, and $n^{-1/3}G_n\to\cgr$ in probability. \qed
+
+\subsection{Numerical values}\label{sec:num}
+The program \texttt{greedy\_equation.py} integrates \eqref{eq:Q} on a grid. With the steps $\frac14,\frac15,\frac16$ and $S$ about $3.5$ it gives values between $1.553$ and $1.556$ for $\cgr(S)$. The part up to $s=1$ still changes by $0.013$ between the last two steps, so the third digit is not reliable. The program \texttt{greedy\_simulation.py} applies the rule to random points with $|a|+|b|\le4$. It gives $1.555$ for $L=100$ (200 runs, standard error $0.004$) and $1.559$ for $L=400$ (120 runs, standard error $0.003$). The program \texttt{local\_search.py} looks for large chains by exchanges of points with $|a|,|b|\le2$. It finds chains of size $2.16\,L$ for $L=100$ and $2.11\,L$ for $L=200$, on average over three runs and two runs. So the greedy rule does not find the largest chain, and if $n^{-1/3}\,\EE Z_n$ has a limit, one expects it to be larger than $2$.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does $n^{-1/3}\,\EE Z_n$ converge? Superadditivity over diagonal boxes loses a factor $k^{-1/3}$ for $k$ boxes, because most points are far from the diagonal of $[0,1]^4$ and are not used. A proof needs a decomposition along the places $x$ and $y$ at the same time, and the order of the points in $x$ is unrelated to that in $y$.
+\item How far can \cref{thm:lower} be improved by choosing in $x$ and in $y$ together? In the proof the choice in $y$ does not use the positions in $x$. This makes the chosen points independent in $x$, and it also limits the method: in simulations no strip gives more than about $1.68$, while the local search in \cref{sec:num} finds chains of size $2.11\,L$. A choice in $y$ that prefers points with $x'$ close to $x$ would leave the points dependent, and \cref{lem:two} would need a replacement.
+\item Is $X_n$ larger than $Z_n$ by a constant factor? By \eqref{eq:pm} the counting argument does not distinguish the two. The argument of \cref{sec:upper} does not apply to $X_n$ as it stands: there the elements that can be added to a chain are described by one set for each order, and for a set on which the orders coincide the condition on a new element involves both orders at once.
+\item What is the order of the fluctuations of $Z_n$? \Cref{prop:conc} gives $O(n^{1/6})$, the square root of the mean. For the longest increasing subsequence the same inequality gives the square root of the mean and the truth is its cube root, but that proof uses exact formulas that are not available here.
+\item What happens for $k\ge3$ independent two-dimensional orders? The largest common antichain has the order $n^{1/(k+1)}$: the first moment gives the upper bound, and for the lower bound one takes points near the diagonal in every order, each of which conflicts with a bounded number of others on average, and applies Tur\'an's theorem to the graph of conflicts. In \eqref{eq:E2} the permutation was removed by the Cauchy--Schwarz inequality. For $k$ orders there are $k-1$ permutations, and H\"older's inequality with $k$ factors loses more.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The question, the counting argument and the greedy rule are due to Aldous and Brightwell~\cite{AB}. Claude Opus 5.6 (Anthropic) wrote the proofs, the text and the programs.
+In an earlier run of the project Codex (OpenAI) found the choice in two steps of \cref{sec:lower}, with squares along the diagonal, two corners of each removed, in place of a strip. This gave the constant $1.478$.
+Separate Claude passes re-derived the proofs of \cref{thm:upper,thm:lower,thm:greedy} and ran \texttt{upper.py} and \texttt{lower.py} again. \Cref{prop:X} rests on \eqref{eq:pm}, which is proved in the author's preprint~\cite{Coin}. No mathematician has read the proofs or the programs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{Aldous} D. Aldous, \emph{Largest common substructures in probabilistic combinatorics}, unpublished notes. \url{https://www.stat.berkeley.edu/~aldous/Research/OP/common_subs.pdf}
+\bibitem{AB} D. Aldous and G. Brightwell, \emph{A problem concerning 2-dimensional random posets}, unpublished notes. \url{https://www.stat.berkeley.edu/~aldous/Research/OP/substructures_posets.pdf}
+\bibitem{AD} D. Aldous and P. Diaconis, \emph{Longest increasing subsequences: from patience sorting to the Baik--Deift--Johansson theorem}, Bull. Amer. Math. Soc. 36 (1999), no. 4, 413--432. \url{https://doi.org/10.1090/S0273-0979-99-00796-X}
+\bibitem{BW} B. Bollob\'as and P. Winkler, \emph{The longest chain among random points in Euclidean space}, Proc. Amer. Math. Soc. 103 (1988), no. 2, 347--353. \url{https://doi.org/10.1090/S0002-9939-1988-0943043-6}
+\bibitem{Brightwell} G. Brightwell, \emph{Random $k$-dimensional orders: width and number of linear extensions}, Order 9 (1992), no. 4, 333--342. \url{https://doi.org/10.1007/BF00420352}
+\bibitem{DGPR} A. Dudek, J. Grytczuk, J. Przyby{\l}o and A. Ruci\'nski, \emph{Homogeneous substructures in random ordered hyper-matchings}, preprint, 2025. arXiv:2507.20374
+\bibitem{Groenland} C. Groenland, T. Johnston, D. Kor\'andi, A. Roberts, A. Scott and J. Tan, \emph{Decomposing random permutations into order-isomorphic subpermutations}, SIAM J. Discrete Math. 37 (2023), no. 2, 1252--1261. \url{https://doi.org/10.1137/22M148029X}
+\bibitem{Hammersley} J. M. Hammersley, \emph{A few seedlings of research}, Proc. Sixth Berkeley Symp. on Math. Statist. and Prob., vol. 1, Univ. of California Press, 1972, 345--394.
+\bibitem{JLR} S. Janson, T. {\L}uczak and A. Ruci\'nski, \emph{Random graphs}, Wiley, New York, 2000. \url{https://doi.org/10.1002/9781118032718}
+\bibitem{KKKS} L. M. Kirousis, E. Kranakis, D. Krizanc and Y. C. Stamatiou, \emph{Approximating the unsatisfiability threshold of random formulas}, Random Structures Algorithms 12 (1998), no. 3, 253--269.
+\bibitem{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson process}, Cambridge Univ. Press, 2017. \url{https://doi.org/10.1017/9781316104477}
+\bibitem{LS} B. F. Logan and L. A. Shepp, \emph{A variational problem for random Young tableaux}, Advances in Math. 26 (1977), no. 2, 206--222. \url{https://doi.org/10.1016/0001-8708(77)90030-5}
+\bibitem{McDiarmid} C. McDiarmid, \emph{On the method of bounded differences}, Surveys in Combinatorics, 1989, Cambridge Univ. Press, 1989, 148--188. \url{https://doi.org/10.1017/CBO9781107359949.008}
+\bibitem{PY} M. D. Penrose and J. E. Yukich, \emph{Limit theory for random sequential packing and deposition}, Ann. Appl. Probab. 12 (2002), no. 1, 272--301. \url{https://doi.org/10.1214/aoap/1015961164}
+\bibitem{Coin} Y. Shmalo, \emph{Coincidence of random two-dimensional orders: the exponential rate is one}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24716515}
+\bibitem{Talagrand} M. Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product spaces}, Publ. Math. IH\'ES 81 (1995), 73--205. \url{https://doi.org/10.1007/BF02699376}
+\bibitem{VK} A. M. Vershik and S. V. Kerov, \emph{Asymptotics of the Plancherel measure of the symmetric group and the limiting form of Young tableaux}, Soviet Math. Dokl. 18 (1977), 527--531.
+\bibitem{Winkler} P. Winkler, \emph{Random orders}, Order 1 (1985), no. 4, 317--331. \url{https://doi.org/10.1007/BF00582738}
+\end{thebibliography}}
+
+\clearpage
+\section*{Notation}
+\noindent
+\begin{tabular}{@{}p{0.17\textwidth}p{0.46\textwidth}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$X_n$, $Z_n$ & largest set of coincidence; largest common antichain & \cref{sec:intro} & p.~\pageref{sec:intro}\\
+$G_n$, $\cgr$ & size of the greedy set; its constant & \cref{sec:intro} & \cref{thm:greedy}, \eqref{eq:cgr}\\
+$x,x',y,y'$ & the four coordinates of a point & \cref{sec:four} & p.~\pageref{sec:four}\\
+$\ll$, $w^x$, $w^y$ & order of $\mathbb R^2$; the two parts of $w$ & \cref{sec:four} & p.~\pageref{def:chain}\\
+conflict, chain & no order in $x$ or in $y$; set without conflicts & \cref{sec:four} & p.~\pageref{def:chain}\\
+$a$, $b$ & offsets $x'-x$ and $y'-y$ & \cref{sec:four} & p.~\pageref{def:off}\\
+$L$, $\Pi$, $Z^L$ & $n^{1/3}$; Poisson process; its largest chain & \cref{sec:four} & p.~\pageref{def:L}\\
+$E_k$ & mean number of locally optimal chains & \cref{sec:upper} & p.~\pageref{def:Ek}\\
+$V_x$, $C_i$, $V_y$, $D_j$ & areas defined by a chain & \cref{sec:upper} & p.~\pageref{def:Ek}\\
+$\phi$ & $(1-e^{-r})/r$ & \cref{sec:upper} & \eqref{eq:phi}\\
+$\Lambda$, $\Psi$ & exponential moment; exponent of one order & \cref{sec:upper} & \eqref{eq:Lam}, \eqref{eq:cell}\\
+$h$, $D_L$, $\ell_\rho(L)$ & side of a cell; strip; longest chain in it & \cref{sec:lower} & p.~\pageref{def:strip}\\
+$\hat t$, window, occupied & list of ends; cells in use; cells with an entry & \cref{sec:lower} & p.~\pageref{def:state}\\
+gain, $f$, $\gamma$ & growth in one row; test function; its rate & \cref{sec:lower} & Lem.~\ref{lem:cert}\\
+$\tau$, $\kappa$, $T$, $M$, $R$ & time and threshold of a rule; its bounds & \cref{sec:rules} & p.~\pageref{def:rule}\\
+$U_z$, window, free & sources of a cluster & \cref{sec:rules} & p.~\pageref{def:source}\\
+$\mathcal C_U$, $N(U,W)$ & cluster; number of linked pairs & \cref{sec:rules} & p.~\pageref{def:linked}\\
+$A(z_1,z_2)$, $Q_s$, $P_s$ & set of blocking pairs; probabilities & \cref{sec:greedy} & \eqref{eq:A}, \eqref{eq:Q}\\
+\bottomrule
+\end{tabular}
+
+\end{document}

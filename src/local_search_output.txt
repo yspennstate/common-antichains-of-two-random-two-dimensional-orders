@@ -1,0 +1,2 @@
+L 100.0 greedy 1.637  local search 2.160
+L 200.0 greedy 1.527  local search 2.110

@@ -1,0 +1,9 @@
+strip w 0.80 mu 1.581  value 1.6566 +- 0.0020
+strip w 1.00 mu 1.414  value 1.6808 +- 0.0026
+strip w 1.20 mu 1.291  value 1.6828 +- 0.0007
+strip w 1.40 mu 1.195  value 1.6784 +- 0.0011
+strip w 1.70 mu 1.085  value 1.6606 +- 0.0021
+strip w 2.00 mu 1.000  value 1.6379 +- 0.0023
+strip w 2.50 mu 0.894  value 1.5986 +- 0.0021
+strip w 3.00 mu 0.816  value 1.5659 +- 0.0019
+strip w 4.00 mu 0.707  value 1.4992 +- 0.0011

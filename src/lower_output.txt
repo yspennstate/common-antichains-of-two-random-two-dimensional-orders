@@ -1,0 +1,2 @@
+floating point: increments per unit length between 1.665050 and 1.665050
+exact: inequality holds in all 16384 states, rate 208/125 = 1.6640, max f = 1.7010, slack 1.50e-04
