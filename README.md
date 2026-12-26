@@ -13,7 +13,7 @@ Aldous and Brightwell finds a common antichain of size c n^(1/3), where c is giv
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `src/upper.py`: the exponents in Table 3 (upper bound) and the values of s and theta in Table 2.
 - `src/lower.py`: the inequality in Lemma 8 (lower bound), checked for all 16384 states in integer arithmetic.
 - `src/strip_simulation.py`: simulation of the longest chain in strips along the diagonal.
